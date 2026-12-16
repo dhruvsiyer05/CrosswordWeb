@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title><%= name %></title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="/crossword.css" />
+	<script src="/play.js" defer></script>
+</head>
+
+<body>
+	<p>
+		<a href="/">Home</a>
+	</p>
+
+	<h1><%= name %></h1>
+
+	<fieldset>
+		<legend>Progress</legend>
+		<strong id="progressText">0%</strong> correct
+		<p id="solvedMessage" class="success"></p>
+	</fieldset>
+
+	<input type="text" id="answers" value="<%= answers %>" hidden />
+	<%- crosswordTable %>
+
+	<fieldset>
+		<legend>Clues</legend>
+		<%- cluesList %>
+	</fieldset>
+
+	<hr>
+	<footer>
+		<p>CMSC335 Crossword App</p>
+	</footer>
+</body>
+
+</html>

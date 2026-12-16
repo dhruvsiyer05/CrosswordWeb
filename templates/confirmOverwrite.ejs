@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Overwrite Existing Puzzle?</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="/crossword.css" />
+</head>
+
+<body>
+	<h1>Overwrite Existing Puzzle?</h1>
+
+	<fieldset>
+		<legend>You already made a puzzle</legend>
+		<p>You already created "<strong><%= existingName %></strong>". Do you want to delete it and save "<strong><%= name %></strong>" instead?</p>
+
+		<form action="/puzzles/create" method="post">
+			<input type="text" name="action" value="overwrite" hidden />
+			<input type="text" name="name" value="<%= name %>" hidden />
+			<input type="text" name="rows" value="<%= rows %>" hidden />
+			<input type="text" name="cols" value="<%= cols %>" hidden />
+			<input type="text" name="words" value="<%= wordsJson %>" hidden />
+			<input type="submit" value="Overwrite" />
+		</form>
+
+		<form action="/puzzles/create" method="post">
+			<input type="text" name="action" value="cancel" hidden />
+			<input type="text" name="name" value="<%= name %>" hidden />
+			<input type="text" name="rows" value="<%= rows %>" hidden />
+			<input type="text" name="cols" value="<%= cols %>" hidden />
+			<input type="text" name="words" value="<%= wordsJson %>" hidden />
+			<input type="submit" value="Cancel" />
+		</form>
+	</fieldset>
+
+	<hr>
+	<footer>
+		<p>CMSC335 Crossword App</p>
+	</footer>
+</body>
+
+</html>

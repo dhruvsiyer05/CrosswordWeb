@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Create a Crossword</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="/crossword.css" />
+	<script src="/create.js" defer></script>
+</head>
+
+<body>
+	<h1>Create a Crossword</h1>
+
+	<p>Anyone can play your puzzle by typing its exact name. You can keep one puzzle at a time.</p>
+
+	<form action="/puzzles/create" method="post" id="createForm">
+		<input type="text" name="words" id="words" value="<%= wordsJson %>" hidden />
+
+		<fieldset>
+			<legend>Step 1: Set Grid Size (1-<%= maxSize %>) x (1-<%= maxSize %>)</legend>
+			<label for="rowsInput">Rows: </label>
+			<input type="number" name="rows" id="rowsInput" min="1" max="<%= maxSize %>" value="<%= rows %>" />
+			x
+			<label for="colsInput">Cols: </label>
+			<input type="number" name="cols" id="colsInput" min="1" max="<%= maxSize %>" value="<%= cols %>" />
+			<input type="button" id="setGridButton" value="Set Grid" />
+		</fieldset>
+
+		<fieldset>
+			<legend>Step 2: Build Your Puzzle</legend>
+			<label for="name">Puzzle Name: </label>
+			<input type="text" name="name" id="name" value="<%= name %>" maxlength="60" placeholder="e.g. MyCrossword" />
+			<p><em>Click a square to start a word there.</em></p>
+			<div id="gridArea"></div>
+		</fieldset>
+
+		<fieldset>
+			<legend>Place a Word</legend>
+			<label for="wordInput">Word: </label>
+			<input type="text" id="wordInput" placeholder="e.g. EXPRESS" />
+			<button type="button" id="getClueButton">Get Suggested Clue</button>
+			<label for="clueInput">Clue: </label>
+			<input type="text" id="clueInput" maxlength="200" />
+			<br>
+			<label for="rowInput">Start Row: </label>
+			<input type="number" id="rowInput" min="1" />
+			<label for="colInput">Start Col: </label>
+			<input type="number" id="colInput" min="1" />
+			<label for="directionInput">Direction: </label>
+			<select id="directionInput">
+				<option value="RIGHT">RIGHT (Across)</option>
+				<option value="DOWN">DOWN</option>
+			</select>
+			<p id="wordStatus" class="error"></p>
+			<input type="button" id="addWordButton" value="Add Word" />
+		</fieldset>
+
+		<fieldset>
+			<legend>Placed Words</legend>
+			<div id="wordList"></div>
+		</fieldset>
+
+		<p class="error"><%= errorMessage %></p>
+		<input type="submit" value="Save Crossword" />
+	</form>
+
+	<p><a href="/puzzles">Back</a></p>
+
+	<hr>
+	<footer>
+		<p>CMSC335 Crossword App</p>
+	</footer>
+</body>
+
+</html>

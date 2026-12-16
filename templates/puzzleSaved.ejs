@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Crossword Saved</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="/crossword.css" />
+</head>
+
+<body>
+	<h1>Crossword Saved</h1>
+	<div>
+		<strong>Puzzle Name: </strong><%= name %><br>
+		<p>Friends can play it from <strong>Find a Puzzle</strong> by typing its name: <strong><%= name %></strong></p>
+		<p>
+			<a href="/puzzles/<%= id %>">Play It Now</a>
+			<a href="/">Home</a>
+		</p>
+		<em>Thanks for making a crossword!!!</em>
+	</div>
+
+	<hr>
+	<footer>
+		<p>CMSC335 Crossword App</p>
+	</footer>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Crossword App</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="/crossword.css" />
+</head>
+
+<body>
+	<h1>Crossword App</h1>
+
+	<form action="/puzzles/find" method="get">
+		<fieldset>
+			<legend>Find a Puzzle</legend>
+			<label for="searchName">Enter the puzzle name you were given: </label>
+			<input type="text" name="name" id="searchName" value="<%= searchName %>" placeholder="Puzzle name" required />
+			<p class="error"><%= searchMessage %></p>
+			<input type="submit" value="Find and Play" />
+			<%- yourPuzzle %>
+		</fieldset>
+	</form>
+
+	<p>
+		<a href="/puzzles/create">Create a Crossword</a>
+	</p>
+
+	<hr>
+	<footer>
+		<p>CMSC335 Crossword App</p>
+	</footer>
+</body>
+
+</html>
